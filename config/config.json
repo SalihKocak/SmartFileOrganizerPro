@@ -1,0 +1,7 @@
+{
+  "Images": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff"],
+  "Documents": [".pdf", ".txt", ".docx", ".doc", ".xlsx", ".xls", ".pptx", ".ppt", ".md"],
+  "Videos": [".mp4", ".mkv", ".mov", ".avi", ".webm"],
+  "Archives": [".zip", ".rar", ".7z", ".tar", ".gz"]
+}
+

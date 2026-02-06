@@ -1,0 +1,44 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      Vector app icon/logo (no binary .ico needed).
+      Used for Window.Icon and for a small header logo.
+    -->
+
+    <DrawingImage x:Key="AppIconDrawing">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <!-- Background folder -->
+                <GeometryDrawing Brush="#FF2D7DFF" Pen="{x:Null}">
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <!-- folder body -->
+                            <RectangleGeometry Rect="2,6 28,20" RadiusX="3" RadiusY="3"/>
+                            <!-- folder tab -->
+                            <RectangleGeometry Rect="4,3 12,6" RadiusX="2" RadiusY="2"/>
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Inner paper -->
+                <GeometryDrawing Brush="#FFFFFFFF" Pen="{x:Null}">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="6,10 20,14" RadiusX="2" RadiusY="2"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Arrow (organize) -->
+                <GeometryDrawing Brush="#FF00B894" Pen="{x:Null}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M 18,12 L 24,17 L 18,22 L 18,19 L 10,19 L 10,15 L 18,15 Z"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- Convenient ImageSource alias -->
+    <ImageSource x:Key="AppIconSource">AppIconDrawing</ImageSource>
+</ResourceDictionary>
+
+

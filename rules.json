@@ -1,0 +1,117 @@
+{
+    "project": {
+      "name": "SmartFileOrganizerPro",
+      "platform": "Windows",
+      "language": "C#",
+      "framework": ".NET 8",
+      "ui": "WPF",
+      "pattern": "MVVM",
+      "goals": [
+        "Production-quality GUI file organizer",
+        "Reusable Core library (no WPF refs)",
+        "Async operations with progress + cancellation",
+        "Undo via transaction log",
+        "Preview + reporting + config editor"
+      ]
+    },
+    "solution_structure": {
+      "layout": [
+        "SmartFileOrganizerPro.sln",
+        "src/SmartFileOrganizer.Core/SmartFileOrganizer.Core.csproj",
+        "src/SmartFileOrganizer.App/SmartFileOrganizer.App.csproj",
+        "src/SmartFileOrganizer.Tests/SmartFileOrganizer.Tests.csproj",
+        "config/config.json",
+        "logs/.gitkeep",
+        "README.md",
+        "LICENSE",
+        ".gitignore"
+      ],
+      "architecture_rules": [
+        "Core must not reference WPF or any UI assemblies",
+        "App references Core, never the other way around",
+        "Tests reference Core only",
+        "No duplicated business logic between App and Core"
+      ]
+    },
+    "core_design": {
+      "services": [
+        "ConfigService: load/save/validate config (System.Text.Json)",
+        "PlannerService: scan filesystem and build plan items",
+        "ExecutorService: execute plan with progress + cancellation + per-item results",
+        "UndoService: reverse last run using transaction log",
+        "ReportService: export JSON and CSV reports"
+      ],
+      "models": [
+        "OrganizeOptions",
+        "OrganizePlanItem",
+        "OrganizeItemResult",
+        "OrganizeSummary",
+        "RunReport",
+        "LogEntry"
+      ],
+      "behavior_constraints": [
+        "Preview never modifies filesystem",
+        "Never overwrite destination files; rename duplicates with (n)",
+        "Unknown extensions -> Others",
+        "Skip directories and symlinks; optionally skip hidden/system",
+        "Cancellation must be cooperative via CancellationToken",
+        "Undo uses transaction log; only revert what was recorded as successful"
+      ],
+      "io_rules": [
+        "Use safe path handling (Path, DirectoryInfo, FileInfo)",
+        "Handle exceptions and continue where possible; record item-level errors",
+        "If move fails, optionally fallback to copy+delete (configurable)"
+      ]
+    },
+    "wpf_app_rules": {
+      "mvvm": [
+        "Use ViewModels with INotifyPropertyChanged",
+        "Use ICommand (RelayCommand/AsyncRelayCommand)",
+        "No heavy code-behind; only UI wiring if necessary"
+      ],
+      "ui_expectations": [
+        "MainWindow: inputs + preview grid + progress + logs + summary",
+        "ConfigEditor: add/edit categories and extensions, validation, save",
+        "Buttons enabled/disabled based on state (IsBusy, HasPlan, CanUndo)"
+      ],
+      "threading": [
+        "No blocking calls on UI thread",
+        "Use async/await and CancellationToken",
+        "Update ObservableCollection safely (Dispatcher if needed)"
+      ]
+    },
+    "logging_and_reporting": {
+      "logging": [
+        "Structured LogEntry {Timestamp, Level, Message}",
+        "Log to file under logs/ and show live in UI",
+        "Support level filtering in UI"
+      ],
+      "reporting": [
+        "Export JSON and CSV for run results",
+        "Include metadata: target path, options, start/end time, totals, status"
+      ]
+    },
+    "testing": {
+      "framework": "xUnit",
+      "minimum_tests": [
+        "Extension normalization",
+        "Duplicate rename logic",
+        "Others fallback mapping",
+        "Planner respects recursive + skip hidden",
+        "Undo transaction correctness for move operations"
+      ]
+    },
+    "quality": {
+      "code_style": [
+        "Nullable reference types enabled",
+        "Prefer records for immutable models where appropriate",
+        "Guard clauses for validation",
+        "Meaningful exceptions at boundaries; item-level errors captured not thrown"
+      ],
+      "build": [
+        "Build should succeed with dotnet build",
+        "No external dependencies unless justified"
+      ]
+    }
+  }
+  
